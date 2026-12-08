@@ -64,7 +64,7 @@ describe("Data file-based web platform tests", () => {
 
 describe("Manually recreated web platform tests", () => {
   // Last sync:
-  // https://github.com/web-platform-tests/wpt/blob/06c4589623bf8f8c92fda5afabe44059a01465dc/url/failure.html
+  // https://github.com/web-platform-tests/wpt/blob/53cc0a6499c4a6644ac4b443fd01cfa615804b99/url/failure.html
   describe("failure.html", () => {
     for (const data of [...urlTestData, ...urlTestDataJavaScriptOnly]) {
       // Skip comments, inputs we expect to pass, and relative URLs.
@@ -82,10 +82,29 @@ describe("Manually recreated web platform tests", () => {
       });
 
       test(`URL's href: ${name}`, () => {
-        const url = new URL("about:blank");
+        const original = "http://user:pass@example.com:8080/path?query#fragment";
+        const url = new URL(original);
         assert.throws(() => {
           url.href = data.input;
         }, TypeError);
+        const expected = new URL(original);
+        for (const property of [
+          "href",
+          "origin",
+          "protocol",
+          "username",
+          "password",
+          "host",
+          "hostname",
+          "port",
+          "pathname",
+          "search",
+          "hash",
+        ]) {
+          assert.equal(url[property], expected[property], property);
+        }
+        url.hash = "changed";
+        assert.equal(url.href, "http://user:pass@example.com:8080/path?query#changed");
       });
     }
   });
@@ -170,6 +189,7 @@ function runWPT(testFile, extraAction = () => {}) {
       URL,
       URLSearchParams,
       DOMException,
+      TextEncoder,
       fetch: fakeFetch,
       ...testharness,
     });

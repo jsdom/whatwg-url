@@ -13,7 +13,7 @@ if (process.env.NO_UPDATE) {
 // 1. Go to https://github.com/web-platform-tests/wpt/tree/master/url
 // 2. Press "y" on your keyboard to get a permalink
 // 3. Copy the commit hash
-const commitHash = "cfb4a4b0bb480522d095557b16d86a15d6897e35";
+const commitHash = "53cc0a6499c4a6644ac4b443fd01cfa615804b99";
 
 const urlPrefix = `https://raw.githubusercontent.com/web-platform-tests/wpt/${commitHash}/url/`;
 const targetDir = path.resolve(import.meta.dirname, "..", "test", "web-platform-tests");

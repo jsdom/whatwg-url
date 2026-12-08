@@ -1,6 +1,7 @@
 // These tests we can download and run directly in `test/web-platform.js`.
 export const directlyRunnableTests = [
   "url-searchparams.any.js",
+  "url-setters-lone-surrogates.any.js",
   "url-setters-stripping.any.js",
   "url-statics-canparse.any.js",
   "url-statics-parse.any.js",
