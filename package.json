@@ -40,11 +40,11 @@
     "@stylistic/eslint-plugin": "^5.10.0",
     "c8": "^12.0.0",
     "esbuild": "^0.28.2",
-    "eslint": "^10.13.0",
-    "globals": "^17.13.0",
-    "oxfmt": "0.75.0",
-    "tinybench": "^6.2.2",
-    "webidl2js": "^21.1.0"
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "oxfmt": "0.82.0",
+    "tinybench": "^6.2.5",
+    "webidl2js": "^21.2.0"
   },
   "c8": {
     "exclude": [
