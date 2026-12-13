@@ -7,7 +7,8 @@ npm-debug.log*
 /lib/URL.js
 /lib/URLSearchParams.js
 /lib/VoidFunction.js
-/lib/utils.js
+/lib/webidl2js-api.js
+/lib/webidl2js-internals.js
 /live-viewer/whatwg-url.mjs
 /live-viewer/whatwg-url.mjs.map
 /test/web-platform-tests/
