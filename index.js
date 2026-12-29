@@ -1,9 +1,9 @@
 "use strict";
 
-const { URL, URLSearchParams } = require("./webidl2js-wrapper");
-const urlStateMachine = require("./lib/url-state-machine");
-const percentEncoding = require("./lib/percent-encoding");
-const urlStringValidator = require("./lib/url-string-validator");
+const { URL, URLSearchParams } = require("./webidl2js-wrapper.js");
+const urlStateMachine = require("./lib/url-state-machine.js");
+const percentEncoding = require("./lib/percent-encoding.js");
+const urlStringValidator = require("./lib/url-string-validator.js");
 
 const sharedGlobalObject = { Array, Object, Promise, String, TypeError };
 URL.install(sharedGlobalObject, ["Window"]);
