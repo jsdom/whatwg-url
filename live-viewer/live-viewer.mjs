@@ -188,7 +188,7 @@ function updateFragmentForSharing() {
 }
 
 function setFromFragment() {
-  const pieces = /#url=([^&]*)&base=(.*)/u.exec(location.hash);
+  const pieces = /#url=([^&]*)&base=(.*)/v.exec(location.hash);
   if (!pieces) {
     return;
   }
@@ -232,14 +232,14 @@ function escape(rawString) {
   return rawString
     .replaceAll("\\u", "\\\\u")
     .replaceAll(
-      /[^\u{0021}-\u{007E}]/gu,
+      /[^\u{0021}-\u{007E}]/gv,
       (c) => `\\u{${c.codePointAt(0).toString(16).padStart(4, "0")}}`,
     );
 }
 
 function unescape(escapedString) {
   return escapedString
-    .replaceAll(/(?<!\\)\\u\{([0-9a-fA-F]+)\}/gu, (_, c) =>
+    .replaceAll(/(?<!\\)\\u\{([0-9a-fA-F]+)\}/gv, (_, c) =>
       String.fromCodePoint(Number.parseInt(c, 16)),
     )
     .replaceAll("\\\\u", "\\u");

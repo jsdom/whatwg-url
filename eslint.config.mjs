@@ -20,6 +20,11 @@ export default [
   ...domenicConfig,
   ...domenicStylisticConfig,
   {
+    rules: {
+      "require-unicode-regexp": ["error", { requireFlag: "v" }],
+    },
+  },
+  {
     files: ["**/*.js"],
     languageOptions: {
       sourceType: "commonjs",
